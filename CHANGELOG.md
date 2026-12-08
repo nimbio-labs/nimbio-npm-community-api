@@ -5,6 +5,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
+Account open history and GuestView directory-call events for account keys, an
+`integration` option for attribution, and member key expiry. Requires
+`api.nimbio.com` 0.13.0 for the account operations.
+
 ### Added
 
 - **`integration: "<slug>/<version>"`** client option — sends
@@ -36,6 +42,24 @@ adheres to [Semantic Versioning](https://semver.org/).
   `open_history` added to `ACCOUNT_KEY_CAPABILITIES`. Errors: 404
   `key_not_found` / `feature_not_enabled`, 403 `not_account_key` /
   `oauth_not_permitted`, 400 `invalid_window`, 422 `invalid_datetime`.
+- **`MemberKey.expiresAt`, `expiresAtValid` and `installerGrant`;
+  `MemberDetail.installerGrant`.** A member row reports `installerGrant` when
+  that person is on the roster only because a Nimbio installer was granted a
+  temporary key (7 days, unshareable, revocable). `expiresAt` is the UTC cutoff
+  (`"YYYY-MM-DD HH:MM:SS"`, null for a key that never lapses) and
+  `expiresAtValid` says whether it is still in the future. Purely additive:
+  `disabled` still means revoked only.
+
+### Changed
+
+- Docs: "event keys" are now "event links" in JSDoc and the README. No API
+  change; `features.eventKeys`, `eventKeysOverride` and `eventKeysEnabled` keep
+  their names.
+
+### Fixed
+
+- `DirectoryCallCalled.homeId` is a uuid string. It was parsed as a number, so
+  every home id came back `null`.
 
 ## [0.7.0] - 2026-09-01
 
