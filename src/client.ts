@@ -1166,8 +1166,10 @@ export class Community {
   }
 
   /**
-   * Record — or clear — a member's move-out date, so their access lapses
-   * without anyone remembering to revoke it.
+   * Record — or clear — a member's move-out date.
+   *
+   * The date is informational: the member's keys keep working after it passes,
+   * so remove the member or disable their keys separately.
    *
    * `moveOutDate` is `"YYYY-MM-DD"`; pass **null to clear** a recorded date.
    * The argument is required, so an empty call can never clear one by

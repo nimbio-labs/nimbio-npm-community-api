@@ -588,8 +588,9 @@ would have to re-add the home and re-attach each resident by hand. The result's
 if you want to know before committing. A test key reports the count it *would*
 detach and changes nothing.
 
-`setMoveOutDate(accountCommunityId, "YYYY-MM-DD")` records a move-out so access
-lapses without anyone remembering to revoke it; pass `null` to clear one.
+`setMoveOutDate(accountCommunityId, "YYYY-MM-DD")` records a move-out date;
+pass `null` to clear one. The date is informational and does not end access, so
+remove the member or disable their keys separately.
 
 ### My member-open notifications
 
